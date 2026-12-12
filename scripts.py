@@ -1,8 +1,7 @@
 import subprocess
 import json
 
-
-def get_authenticode_sign(file_path):
+def get_authenticode_sign(file_path : str) -> str|None:
     command = f"Get-AuthenticodeSignature '{file_path}' | ConvertTo-Json"
     command_output = subprocess.run(["powershell", "-Command", command], text=True, capture_output=True)
 
@@ -10,6 +9,5 @@ def get_authenticode_sign(file_path):
     output = json.loads(command_output.stdout)
     if 'Status' in output:
         if output['Status'] != 0:
-            print(output['Status'], output['Path'])
-    else:
-        print('No se pudo obtener el Status Code del proceso')
+            print(output['Status'], file_path)
+            return str(output['Path'])
