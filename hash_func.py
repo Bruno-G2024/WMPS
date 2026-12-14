@@ -1,6 +1,6 @@
 import hashlib
 
-def take_hash(path: str) -> str|None:
+def take_hash(path: str):
     # This should be the format of the path to analize: 'C:\\Users\\UserName\\Desktop\\r_service.exe'
     if path != None:
         try:
