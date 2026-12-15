@@ -3,3 +3,4 @@ __pycache__
 .vscode
 .env
 api_struct.txt
+readme_exmpl.md
